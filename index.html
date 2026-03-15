@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Feliz Cumpleaños Ariana 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Estrellas flotantes */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Pantalla de inicio */
+        .inicio {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: aparecer 1s ease;
+        }
+        
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            color: white;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitulo {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .fecha {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .botones {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+        
+        .emoji-deco {
+            font-size: 2em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Carta */
+        .carta {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            max-width: 800px;
+            width: 100%;
+            display: none;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 3px solid white;
+            animation: abrirCarta 0.8s ease;
+        }
+        
+        @keyframes abrirCarta {
+            from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+            to { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #667eea;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #764ba2;
+        }
+        
+        .carta h2 {
+            color: #667eea;
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .carta .subtitulo-carta {
+            text-align: center;
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        /* Galería Snoopy */
+        .galeria-snoopy {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 20px;
+        }
+        
+        .galeria-snoopy img {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            border: 4px solid #667eea;
+            object-fit: cover;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .galeria-snoopy img:hover {
+            transform: scale(1.05);
+            border-color: #764ba2;
+        }
+        
+        .mensaje-amistad {
+            background: #f8f9ff;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 8px solid #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+        }
+        
+        .mensaje-amistad p {
+            margin: 25px 0;
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .destacado {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+            display: block;
+            margin: 30px 0 15px 0;
+            text-align: center;
+        }
+        
+        .cualidades {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .cualidad {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .cita {
+            font-style: italic;
+            font-size: 1.3em;
+            color: #555;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .estrellas-animadas {
+            text-align: center;
+            font-size: 2em;
+            margin: 30px 0;
+            animation: brillar 2s infinite;
+        }
+        
+        @keyframes brillar {
+            0% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.5; transform: scale(1); }
+        }
+        
+        .firma {
+            text-align: right;
+            font-size: 1.8em;
+            color: #667eea;
+            margin-top: 40px;
+            border-top: 3px dashed #667eea;
+            padding-top: 25px;
+            font-style: italic;
+        }
+        
+        .firma span {
+            font-size: 0.7em;
+            color: #764ba2;
+            display: block;
+        }
+        
+        /* Modal de broma */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .modal-content h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content button {
+            margin: 10px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        
+        .modal .btn-si {
+            background: #667eea;
+            color: white;
+        }
+        
+        .modal .btn-no {
+            background: #666;
+            color: white;
+        }
+        
+        /* Estrellas flotantes */
+        .floating-star {
+            position: fixed;
+            color: gold;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatStar 4s linear forwards;
+        }
+        
+        @keyframes floatStar {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas de fondo -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Pantalla de inicio -->
+    <div class="container" id="inicio">
+        <div class="inicio">
+            <div class="avatar">
+                ⭐
+            </div>
+            
+            <h1>¡Feliz Cumpleaños Ariana!</h1>
+            
+            <div class="subtitulo">
+                Para una amiga especial
+            </div>
+            
+            <div class="fecha">
+                🎂 15 de Marzo 🎂
+            </div>
+            
+            <div class="botones">
+                <button class="btn btn-primary" onclick="abrirCarta()">
+                    📖 Abrir Carta
+                </button>
+                <button class="btn btn-secondary" onclick="abrirBroma()">
+                    ✨ Sorpresa
+                </button>
+            </div>
+            
+            <div class="emoji-deco">
+                ⭐ 💫 ⭐
+            </div>
+        </div>
+    </div>
+
+    <!-- Carta de amistad con Snoopy -->
+    <div class="carta" id="carta">
+        <button class="close-btn" onclick="cerrarCarta()">✖</button>
+        
+        <h2>Para mi gran amiga Ariana</h2>
+        <div class="subtitulo-carta">✨ En tu día especial ✨</div>
+        
+        <!-- GALERÍA DE SNOOPY -->
+        <div class="galeria-snoopy">
+            <img src="https://ih1.redbubble.net/image.5936225204.6632/st,small,507x507-pad,600x600,f8f8f8.jpg" alt="Snoopy feliz">
+            <img src="https://m.media-amazon.com/images/I/717VleQPsjL.jpg" alt="Snoopy y amigos">
+            <img src="https://i.ebayimg.com/images/g/pNMAAOSwcoBkRaw9/s-l1200.jpg" alt="Snoopy corazón">
+            <img src="https://wallpapers.com/images/hd/snoopy-pictures-pl0xxh5fxjm8izmy.jpg" alt="Snoopy lindo">
+        </div>
+        
+        <div class="mensaje-amistad">
+            <p>
+                <span class="destacado">Querida Ariana,</span>
+                
+                <p>Hoy 15 de marzo, en tu cumpleaños, quiero dedicarte estas palabras porque eres una persona muy especial en mi vida.</p>
+                
+                <span class="destacado">🌟 UNA AMIGA INCREÍBLE 🌟</span>
+                
+                <p>Eres de esas personas que iluminan cualquier lugar con su presencia. Siempre has estado ahí, en los momentos buenos y en los no tan buenos, y eso no tiene precio. Tener una amiga como tú es un verdadero regalo.</p>
+                
+                <p>Admiro muchísimo cómo eres: siempre auténtica, siempre genuina. Eres una chica trabajadora, que lucha por sus sueños, que nunca se rinde. Tu fortaleza y dedicación son inspiradoras. Pero también admiro tu ternura, tu forma de preocuparte por los demás, esa calidez que te caracteriza.</p>
+                
+                <p>Contigo siempre puedo contar, y quiero que sepas que yo también estaré aquí para ti, pase lo que pase, cuentes lo que cuentes. La amistad verdadera es así, incondicional, y la nuestra lo es.</p>
+                
+                <div class="cualidades">
+                    <span class="cualidad">✨ Leal</span>
+                    <span class="cualidad">💫 Auténtica</span>
+                    <span class="cualidad">⭐ Trabajadora</span>
+                    <span class="cualidad">🌟 Generosa</span>
+                    <span class="cualidad">💖 Inigualable</span>
+                </div>
+                
+                <p>Cada conversación, cada risa, cada momento compartido lo guardo en mi corazón. Me encanta cómo podemos hablar de todo, cómo nos entendemos, cómo siempre hay confianza entre nosotros. Esas cosas no se encuentran fácilmente.</p>
+                
+                <div class="cita">
+                    "La amistad no se trata de quién vino primero,<br>
+                    ni de quién te conoce hace más tiempo,<br>
+                    sino de quién llegó y se quedó para siempre."
+                </div>
+                
+                <p>En tu día, quiero desearte todo lo mejor del mundo. Que se cumplan todos tus sueños, que la vida te sonría siempre, que tengas mucha salud y felicidad. Te mereces lo mejor, porque eres una persona maravillosa.</p>
+                
+                <p>Que este nuevo año de vida te traiga muchas aventuras, logros y momentos inolvidables. Y recuerda siempre que tienes un amigo aquí, para celebrar tus victorias y para sostenerte si algo no sale como esperabas.</p>
+                
+                <p>Como diría Snoopy: "La felicidad es tener un amigo como tú" ⭐</p>
+            </p>
+        </div>
+        
+        <div class="estrellas-animadas">
+            ⭐ 💫 ⭐ 💫 ⭐
+        </div>
+        
+        <p style="font-size: 1.3em; text-align: center; margin: 30px 0;">
+            Gracias por existir<br>
+            Gracias por tu amistad sincera<br>
+            ¡Que tengas un cumpleaños increíble!
+        </p>
+        
+        <div class="firma">
+            Con todo mi cariño,<br>
+            Piero Tamariz ⭐<br>
+            <span>Tu amigo que siempre estará aquí</span>
+        </div>
+    </div>
+
+    <!-- Modal de broma -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitulo">¿Segura? ⭐</h2>
+            <p id="modalTexto">Las sorpresas son mejores cuando te animas...</p>
+            <div>
+                <button class="btn-si" onclick="respuestaSi()">¡Quiero mi sorpresa!</button>
+                <button class="btn-no" onclick="respuestaNo()" id="btnNoModal">Mejor no</button>
+            </div>
+            <p id="contador" style="margin-top: 20px;"></p>
+        </div>
+    </div>
+
+    <script>
+        let contador = 0;
+        let noClicks = 0;
+        
+        // Crear estrellas de fondo
+        function crearEstrellasFondo() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '⭐';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.getElementById('stars').appendChild(star);
+            }
+        }
+        
+        // Crear estrellas flotantes
+        function crearEstrella() {
+            const star = document.createElement('div');
+            star.className = 'floating-star';
+            star.innerHTML = '⭐';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(star);
+            
+            setTimeout(() => {
+                star.remove();
+            }, 4000);
+        }
+        
+        // Funciones de la carta
+        function abrirCarta() {
+            document.getElementById('inicio').style.display = 'none';
+            document.getElementById('carta').style.display = 'block';
+            // Crear estrellas
+            for (let i = 0; i < 30; i++) {
+                setTimeout(crearEstrella, i * 100);
+            }
+        }
+        
+        function cerrarCarta() {
+            document.getElementById('carta').style.display = 'none';
+            document.getElementById('inicio').style.display = 'flex';
+        }
+        
+        // Funciones de broma
+        function abrirBroma() {
+            document.getElementById('modal').style.display = 'flex';
+            contador = 0;
+            noClicks = 0;
+            document.getElementById('modalTitulo').innerHTML = '¿Segura? ⭐';
+            document.getElementById('modalTexto').innerHTML = 'Las sorpresas son mejores cuando te animas...';
+            document.getElementById('contador').innerHTML = '';
+            document.getElementById('btnNoModal').style.display = 'inline-block';
+            document.getElementById('btnNoModal').style.position = 'static';
+        }
+        
+        function respuestaSi() {
+            contador++;
+            if (contador === 1) {
+                document.getElementById('modalTitulo').innerHTML = '¿De verdad quieres tu sorpresa? 🌟';
+                document.getElementById('modalTexto').innerHTML = 'Te voy a dar otra oportunidad...';
+            } else if (contador === 2) {
+                document.getElementById('modalTitulo').innerHTML = '¡Última oportunidad! ✨';
+                document.getElementById('modalTexto').innerHTML = '¿Estás lista?';
+            } else if (contador === 3) {
+                document.getElementById('modal').style.display = 'none';
+                abrirCarta();
+                // Crear muchas estrellas
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(crearEstrella, i * 50);
+                }
+            }
+        }
+        
+        function respuestaNo() {
+            noClicks++;
+            const btnNo = document.getElementById('btnNoModal');
+            
+            if (noClicks === 1) {
+                document.getElementById('modalTitulo').innerHTML = '¡Vamos anímate! ⭐';
+                document.getElementById('modalTexto').innerHTML = 'Las sorpresas son lindas...';
+                document.getElementById('contador').innerHTML = '😊';
+            } else if (noClicks === 2) {
+                document.getElementById('modalTitulo').innerHTML = 'No te escapes ✨';
+                document.getElementById('modalTexto').innerHTML = 'La sorpresa es bonita, dale sí...';
+                btnNo.style.position = 'relative';
+                btnNo.style.left = Math.random() * 100 + 'px';
+                btnNo.style.top = Math.random() * 50 + 'px';
+            } else if (noClicks === 3) {
+                document.getElementById('modalTitulo').innerHTML = '¡No te vas a escapar! 💫';
+                document.getElementById('modalTexto').innerHTML = 'Vas a tener tu sorpresa sí o sí';
+                btnNo.style.display = 'none';
+            } else if (noClicks >= 4) {
+                document.getElementById('modal').style.display = 'none';
+                abrirCarta();
+            }
+        }
+        
+        // Cerrar modal si se hace clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Iniciar todo
+        crearEstrellasFondo();
+        setInterval(crearEstrella, 500);
+    </script>
+</body>
+</html>
